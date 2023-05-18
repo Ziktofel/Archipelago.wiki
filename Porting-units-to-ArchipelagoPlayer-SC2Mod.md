@@ -49,12 +49,12 @@ Do one unit at the time. One unit per git commit - you can see better what you'r
 ![SC2EditorDataTabs](https://github.com/Ziktofel/Archipelago/assets/3447808/1ea39ac8-8a0a-4e54-b7b8-51e1fa284daf)
   These tabs can have something related to the unit.  
   Duplicate the things that could be related to your unit.
-6. When done with duplicating, enter the IntelliJ
+6. When done with duplicating, close the project in the Editor, enter the IntelliJ
 7. Select `ArchipelagoPlayer.SC2Mod` - right click - reload from disk. This refreshes indexes for searching.
 8. Go into `Base.SC2Data/GameData` subforlder
 9. Examine the modified XML files. They're highlighted.
 10. For each XML file check all newly added elements. They are highlighted in row numbers and scroll bar. The element ID looks like `SomeStuff2`. Open Edit -> Find -> Replace in Files. Now Replace `SomeStuff2` with `AP_SomeStuff` - This way you do the update everywhere
-11. Fix broken links - Even if you duplicate, some links still refer the original, Usually it's with Actors, sometimes Effects and Behaviors
+11. Fix broken links - Even if you duplicate, some links still refer the original, Usually it's with Actors, sometimes Effects and Behaviors - You can see them in the XML. Use IntelliJ to spot 'em and fix 'em
 12. Enter Testing mode and test your stuff
 13. Fix all the bugs you encounter
 14. Do a git commit when the stuff you've added looks fine
@@ -92,12 +92,15 @@ See this commit: https://github.com/Ziktofel/Archipelago/commit/13f659c570d75873
 Create a new Map - Use Arcade map (not Melee as Melee maps get a melee dependency injected at runtime!)
 Add `ArchipelagoPlayer.SC2Mod` as dependency. For Terran race the test maps are here: https://github.com/Ziktofel/AP_PlayerTestMaps
 
+Bro tip: you can have the map opened in the Editor while making changes in IntelliJ in the underlying mod.
+
 # If something isn't working
 - If something happens and shouldn't, check Validators and Requirements. A missing validator always resolves to true IIRC
 - If a sound or animation is missing, check Actors, usually you're missing an Actor
 - Check the warning messages, there shouldn't be any with AP units (at least there are none with Terran ones so far)
-- Wireframe, button face (the button appears but as blank square) or unit voice is missing - That means the: Use CASCView (http://www.zezula.net/en/casc/main.html) or Stormex(https://github.com/Talv/stormex) to extract the data and add it to the project (See one of the many examples . Add `AP\` prefix to the path to avoid any conflicts
+- Wireframe, button face (the button appears but as blank square) or unit voice is missing - That means the: Use CASCView (http://www.zezula.net/en/casc/main.html) or Stormex(https://github.com/Talv/stormex) to extract the data and add it to the project (See one of the many examples . Add `AP\` prefix to the path to avoid any conflicts. Restart the game to clear the caches
 - If nothing above worked, enter the Grabbing mode again and try to spot differences 
+- Check my commit history to look how to do stuff
 
 # Few useful tips and links
 - https://sc2mapster.github.io/mkdocs/setup/
